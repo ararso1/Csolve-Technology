@@ -55,7 +55,24 @@ const Menu = ({ single, menu }) => {
               <Link href="/">Home</Link>
             </li>
             <li>
-              <Link href="/about">About</Link>
+              <Link href="/about">
+                About
+                <i className="fas fa-angle-down" />
+              </Link>
+              <ul className="submenu">
+                <li>
+                  <Link href="/about">About Us</Link>
+                </li>
+                <li>
+                  <Link href="/profile">Company Profile</Link>
+                </li>
+                <li>
+                  <Link href="/profile-short">Company Overview</Link>
+                </li>
+                <li>
+                  <Link href="/team">Our Team</Link>
+                </li>
+              </ul>
             </li>
             <li>
               <Link href="/service">
@@ -190,7 +207,31 @@ const MobileMenu = ({ single, menu }) => {
             ) : (
               <Fragment>
                 <li>
-                  <Link href="/about">About</Link>
+                  <a href="#" onClick={() => activeMenuSet("About")}>
+                    About
+                    <i className="fas fa-angle-down" />
+                  </a>
+                  <ul className="submenu" style={activeLi("About")}>
+                    <li>
+                      <Link href="/about">About Us</Link>
+                    </li>
+                    <li>
+                      <Link href="/profile">Company Profile</Link>
+                    </li>
+                    <li>
+                      <Link href="/profile-short">Company Overview</Link>
+                    </li>
+                    <li>
+                      <Link href="/team">Our Team</Link>
+                    </li>
+                  </ul>
+                  <a
+                    className="mean-expand"
+                    href="#"
+                    onClick={() => activeMenuSet("About")}
+                  >
+                    <i className="far fa-plus" />
+                  </a>
                 </li>
                 <li>
                   <a href="#" onClick={() => activeMenuSet("Services")}>
